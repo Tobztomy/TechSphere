@@ -1,0 +1,52 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%><%@ page import="com.mvc.beans.ParticipantBean" %>
+<%@ page import="com.mvc.beans.EventBean"%>
+<%@ page import="com.mvc.dao.EventDAO"%>
+<%@ page import="com.mvc.dao.ParticipantDAO"%>
+<%@ page import="java.util.List"%>
+
+<%
+    String eventIdStr = request.getParameter("eventId");
+    int eventId = Integer.parseInt(eventIdStr);
+
+    // Prepare EventBean and fetch details
+    EventBean event = new EventBean();
+    event.setEventId(eventId);
+    event = EventDAO.fetchEventById(eBean);
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Register Participant for: <%= event.getEventName() %></h2>
+
+<div class="form-container">
+    <form action="ParticipantAddAction" method="post">
+        <!-- Hidden Event ID -->
+        <input type="hidden" name="eventId" value="<%= eventId %>" />
+
+        <label>Participant ID:</label>
+        <input type="text" name="participantId" required />
+
+        <label>Name:</label>
+        <input type="text" name="participantName" required />
+
+        <label>College:</label>
+        <input type="text" name="participantCollege" required />
+
+        <label>Department:</label>
+        <input type="text" name="participantDepartment" required />
+
+        <label>Phone Number:</label>
+        <input type="text" name="participantPhone" pattern="[0-9]{10}" title="Enter 10 digit phone number" required />
+
+        <input type="submit" value="Register" />
+    </form>
+</div>
+
+
+</body>
+</html>

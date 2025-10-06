@@ -1,0 +1,29 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    
+    <%@ page import="com.mvc.beans.EventBean" %>
+    <%@ page import="com.mvc.dao.EventDAO" %>
+<%
+    // Get form parameters
+    String eventName = request.getParameter("eventName");
+    String eventCategory = request.getParameter("eventCategory");
+    String eventStatus = request.getParameter("eventStatus");
+    String coordinator = request.getParameter("coordinator");
+    String eventTotalSlots = request.getParameter("eventTotalSlots");
+
+    // Create EventBean and set values
+    EventBean eventBean = new EventBean();
+    eventBean.setEventName(eventName.trim());
+    eventBean.setEventCategory(Integer.parseInt(eventCategory.trim()));
+    eventBean.setEventStatus(eventStatus);
+    eventBean.setCoordinatorId(Integer.parseInt(coordinator.trim()));
+    eventBean.setEventTotalSlots(Integer.parseInt(eventTotalSlots.trim()));
+
+    // Insert using DAO
+    boolean flag = EventDAO.insertEvent(eventBean);
+
+    if (flag) {
+        response.sendRedirect("index.jsp");   // Success page
+    } else {
+        response.sendRedirect("error.html");  // Error page
+    }

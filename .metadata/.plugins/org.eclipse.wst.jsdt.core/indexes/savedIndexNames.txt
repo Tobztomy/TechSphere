@@ -1,0 +1,8 @@
+INDEX VERSION 1.4+D:\TechSphere\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+3129113374.index
+3668751338.index
+3978460503.index
+1622206010.index
+3057539044.index
+861320479.index
+962711120.index

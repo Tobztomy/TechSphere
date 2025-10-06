@@ -1,0 +1,53 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    <%@ page import="com.mvc.beans.EventBean" %>
+<%@ page import="com.mvc.beans.SlotBean" %>
+<%@ page import="com.mvc.dao.EventDAO" %>
+<%@ page import="com.mvc.dao.SlotDAO" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Edit Event Slot</h2>
+
+<%
+    int slotId = Integer.parseInt(request.getParameter("slotId"));
+    SlotBean slot = SlotDAO.fetchSlotById(slotId); // Fetch slot details
+    List<EventBean> eventList = EventDAO.getAllEvents(); // Fetch event list
+%>
+
+<div>
+    <form name="slotEditForm" method="post" action="SlotEditAction.jsp">
+        
+        <!-- Hidden field for slotId -->
+        <input type="hidden" name="slotId" value="<%= slot.getSlotId() %>" />
+
+        <label for="eventId">Event Name:</label>
+        <select id="eventId" name="eventId" required>
+            <option value="">--Select Event--</option>
+            <%
+                for(EventBean e : eventList) {
+                    String selected = (e.getEventId() == slot.getEventId()) ? "selected" : "";
+            %>
+                <option value="<%= e.getEventId() %>" <%= selected %>>
+                    <%= e.getEventName() %>
+                </option>
+            <%
+                }
+            %>
+        </select>
+        
+        <label for="slotTime">Slot Time:</label>
+        <input type="text" id="slotTime" name="slotTime" value="<%= slot.getSlotTime() %>" required />
+        
+        <input type="submit" value="Update Slot" />
+    </form>
+</div>
+
+</body>
+</html>

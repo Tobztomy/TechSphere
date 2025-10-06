@@ -1,0 +1,40 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    <%@ page import="com.mvc.beans.ParticipantBean" %>
+<%@ page import="com.mvc.beans.EventBean" %>
+<%@ page import="com.mvc.dao.ParticipantDAO" %>
+<%@ page import="com.mvc.dao.EventDAO" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
+<%
+    String eventIdStr = request.getParameter("eventId");
+    List<ParticipantBean> participantList = new ArrayList<>();
+    EventBean event = null;
+
+    if (eventIdStr != null && !eventIdStr.isEmpty()) {
+        int eventId = Integer.parseInt(eventIdStr);
+
+        // Fetch all participants
+        List<ParticipantBean> allParticipants = ParticipantDAO.getAllParticipants();
+        for (ParticipantBean p : allParticipants) {
+            if (p.getEventId() == eventId) {
+                participantList.add(p);
+            }
+        }
+
+        // Fetch event name
+        EventBean eBean = new EventBean();
+        eBean.setEventId(eventId);
+        event = EventDAO.fetchEventById(eBean);
+    }
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+package com.mvc.beans;
+
+/**
+*
+* @author Tobin
+* @Date 20.09.2025
+* @version 1.0
+* 
+*/
+public class CoordinatorBean {
+	 	private int coordinatorId;
+	    private String coordinatorName;
+	    private String coordinatorEmail;
+	    private String coordinatorContactNumber;
+	    private int eventId; 
+	    
+	    public int getCoordinatorId() {
+	        return coordinatorId;
+	    }
+	    public void setCoordinatorId(int coordinatorId) {
+	        this.coordinatorId = coordinatorId;
+	    }
+
+	    public String getCoordinatorName() {
+	        return coordinatorName;
+	    }
+	    public void setCoordinatorName(String coordinatorName) {
+	        this.coordinatorName = coordinatorName;
+	    }
+
+	    public String getCoordinatorEmail() {
+	        return coordinatorEmail;
+	    }
+	    public void setCoordinatorEmail(String coordinatorEmail) {
+	        this.coordinatorEmail = coordinatorEmail;
+	    }
+
+	    public String getCoordinatorContactNumber() {
+	        return coordinatorContactNumber;
+	    }
+	    public void setCoordinatorContactNumber(String coordinatorContactNumber) {
+	        this.coordinatorContactNumber = coordinatorContactNumber;
+	    }
+
+	    public int getEventId() {
+	        return eventId;
+	    }
+	    public void setEventId(int eventId) {
+	        this.eventId = eventId;
+	    }
+}

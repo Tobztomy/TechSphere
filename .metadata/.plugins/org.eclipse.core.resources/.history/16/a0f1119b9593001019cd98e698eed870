@@ -1,0 +1,62 @@
+package com.mvc.beans;
+
+import java.io.InputStream;
+
+public class EventBean {
+	private int eventId;
+    private String eventName;
+    private String eventCategory;
+    private String eventStatus;
+    private int eventTotalSlots;
+    private InputStream  eventImage;
+
+    // Getters and Setters
+    public int getEventId() {
+        return eventId;
+    }
+
+    public void setEventId(int eventId) {
+        this.eventId = eventId;
+    }
+
+    public String getEventName() {
+        return eventName;
+    }
+
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+    public String getEventCategory() {
+        return eventCategory;
+    }
+
+    public void setEventCategory(String eventCategory) {
+        this.eventCategory = eventCategory;
+    }
+
+    public String getEventStatus() {
+        return eventStatus;
+    }
+
+    public void setEventStatus(String eventStatus) {
+        this.eventStatus = eventStatus;
+    }
+
+
+    public int getEventTotalSlots() {
+        return eventTotalSlots;
+    }
+
+    public void setEventTotalSlots(int eventTotalSlots) {
+        this.eventTotalSlots = eventTotalSlots;
+    }
+    
+    public InputStream  getEventImage() {
+        return eventImage;
+    }
+    
+    public void setEventImage(InputStream  eventImage) {
+        this.eventImage = eventImage;
+    }
+}

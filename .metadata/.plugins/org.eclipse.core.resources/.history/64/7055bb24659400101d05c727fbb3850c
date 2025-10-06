@@ -1,0 +1,73 @@
+package com.mvc.controller;
+
+import java.io.IOException;
+import java.util.List;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import org.w3c.dom.Document;
+
+import com.mvc.beans.ParticipantBean;
+import com.mvc.dao.EventDAO;
+
+import com.itextpdf.text.*;
+import com.itextpdf.text.pdf.*;
+import com.mvc.beans.ParticipantBean;
+import com.mvc.dao.EventDAO;
+
+@WebServlet("/EventReportServlet")
+public class EventReportServlet extends HttpServlet{
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        int eventId = Integer.parseInt(request.getParameter("eventId"));
+        List<ParticipantBean> participants = EventDAO.getParticipantsByEvent(eventId);
+
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=Event_" + eventId + "_Report.pdf");
+
+        try {
+            Document document = new Document();
+            PdfWriter.getInstance(document, response.getOutputStream());
+            document.open();
+
+            document.add(new Paragraph("Event Report - Event ID: " + eventId));
+            document.add(new Paragraph("Total Participants: " + participants.size()));
+            document.add(new Paragraph(" "));
+
+            PdfPTable table = new PdfPTable(6);
+            table.addCell("ID");
+            table.addCell("Name");
+            table.addCell("College");
+            table.addCell("Department");
+            table.addCell("Phone");
+            table.addCell("Email");
+
+            for (ParticipantBean p : participants) {
+                table.addCell(p.getParticipantId());
+                table.addCell(p.getParticipantName());
+                table.addCell(p.getParticipantCollege());
+                table.addCell(p.getParticipantDepartment());
+                table.addCell(p.getParticipantPhone());
+                table.addCell(p.getParticipantEmail());
+            }
+
+            document.add(table);
+            document.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+}

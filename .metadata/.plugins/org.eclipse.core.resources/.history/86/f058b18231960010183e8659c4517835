@@ -1,0 +1,103 @@
+package com.mvc.beans;
+
+
+/**
+*
+* @author Tobin
+* @Date 18.09.2025
+* @version 1.0
+* 
+*/
+public class ParticipantBean {
+	private int participantId;
+	private String participantName;
+	private String participantCollege;
+	private String participantDepartment;
+	private String participantPhone;
+	private String participantEmail;
+	private int eventId;
+
+	// --- Getters and Setters ---
+	/**
+     * @return the Participant id
+     */
+	public int getParticipantId() {
+		return participantId;
+	}
+
+	public void setParticipantId(int participantId) {
+		this.participantId = participantId;
+	}
+
+	/**
+     * @return the Participant name
+     */
+	
+	public String getParticipantName() {
+		return participantName;
+	}
+
+	public void setParticipantName(String participantName) {
+		this.participantName = participantName;
+	}
+
+	/**
+     * @return the Participant College
+     */
+	
+	public String getParticipantCollege() {
+		return participantCollege;
+	}
+
+	public void setParticipantCollege(String participantCollege) {
+		this.participantCollege = participantCollege;
+	}
+
+	/**
+     * @return the Participant Department
+     */
+	
+	public String getParticipantDepartment() {
+		return participantDepartment;
+	}
+
+	public void setParticipantDepartment(String participantDepartment) {
+		this.participantDepartment = participantDepartment;
+	}
+
+	/**
+     * @return the Participant Phone
+     */
+	
+	public String getParticipantPhone() {
+		return participantPhone;
+	}
+
+	public void setParticipantPhone(String participantPhone) {
+		this.participantPhone = participantPhone;
+	}
+
+	/**
+     * @return the Participant Email
+     */
+	
+	public String getParticipantEmail() {
+		return participantEmail;
+	}
+
+	public void setParticipantEmail(String participantEmail) {
+		this.participantEmail = participantEmail;
+	}
+
+	/**
+     * @return the Participant Event Id
+     */
+	
+	public int getEventId() {
+		return eventId;
+	}
+
+	public void setEventId(int eventId) {
+		this.eventId = eventId;
+	}
+}

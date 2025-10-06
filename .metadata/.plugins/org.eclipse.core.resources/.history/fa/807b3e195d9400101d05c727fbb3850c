@@ -1,0 +1,69 @@
+package com.mvc.beans;
+
+public class ParticipantBean {
+	private int participantId;
+	private String participantName;
+	private String participantCollege;
+	private String participantDepartment;
+	private String participantPhone;
+	private String participantEmail;
+	private int eventId;
+
+	// --- Getters and Setters ---
+
+	public int getParticipantId() {
+		return participantId;
+	}
+
+	public void setParticipantId(int participantId) {
+		this.participantId = participantId;
+	}
+
+	public String getParticipantName() {
+		return participantName;
+	}
+
+	public void setParticipantName(String participantName) {
+		this.participantName = participantName;
+	}
+
+	public String getParticipantCollege() {
+		return participantCollege;
+	}
+
+	public void setParticipantCollege(String participantCollege) {
+		this.participantCollege = participantCollege;
+	}
+
+	public String getParticipantDepartment() {
+		return participantDepartment;
+	}
+
+	public void setParticipantDepartment(String participantDepartment) {
+		this.participantDepartment = participantDepartment;
+	}
+
+	public String getParticipantPhone() {
+		return participantPhone;
+	}
+
+	public void setParticipantPhone(String participantPhone) {
+		this.participantPhone = participantPhone;
+	}
+
+	public String getParticipantEmail() {
+		return participantEmail;
+	}
+
+	public void setParticipantEmail(String participantEmail) {
+		this.participantEmail = participantEmail;
+	}
+
+	public int getEventId() {
+		return eventId;
+	}
+
+	public void setEventId(int eventId) {
+		this.eventId = eventId;
+	}
+}

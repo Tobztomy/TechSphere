@@ -1,0 +1,66 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<%@ page import="java.io.*" %>
+<%@ page import="javax.servlet.http.Part" %>
+<%@ page import="javax.servlet.annotation.MultipartConfig" %>
+    
+    <%@ page import="com.mvc.beans.EventBean" %>
+    <%@ page import="com.mvc.dao.EventDAO" %>
+    
+   <%
+@MultipartConfig(
+    fileSizeThreshold = 1024 * 1024 * 1, 
+    maxFileSize = 1024 * 1024 * 5,      
+    maxRequestSize = 1024 * 1024 * 10  
+)
+%>
+<%
+    // Get form parameters
+    String eventName = request.getParameter("eventName");
+    String eventCategory = request.getParameter("eventCategory");
+    String eventStatus = request.getParameter("eventStatus");
+    String eventTotalSlots = request.getParameter("eventTotalSlots");
+       
+    Part filePart = request.getPart("eventImage");
+    if (filePart == null || filePart.getSubmittedFileName() == null || 
+        filePart.getSubmittedFileName().trim().isEmpty()) {
+        response.sendRedirect("error.html?msg=No file selected");
+        return;
+    }
+    
+    String fileName = Path.of(filePart.getSubmittedFileName()).getFileName().toString();
+    String uploadPath = application.getRealPath("") + File.separator + "images";
+    
+    // Create directory if not exists
+    File uploadDir = new File(uploadPath);
+    if (!uploadDir.exists()) {
+        boolean created = uploadDir.mkdirs(); // Use mkdirs() instead of mkdir()
+        if (!created) {
+            response.sendRedirect("error.html?msg=Cannot create upload directory");
+            return;
+        }
+    }
+    
+    String filePath = uploadPath + File.separator + fileName;
+    filePart.write(filePath);
+    
+    
+    
+    // Create EventBean and set values
+    EventBean eventBean = new EventBean();
+    eventBean.setEventName(eventName);
+    eventBean.setEventCategory(eventCategory);
+    eventBean.setEventStatus(eventStatus);
+    eventBean.setEventTotalSlots(Integer.parseInt(eventTotalSlots));
+    eventBean.setEventImage("images/" + fileName);
+    
+    // Insert using DAO
+    boolean flag = EventDAO.insertEvent(eventBean);
+
+    if (flag) {
+        response.sendRedirect("events.jsp");   // Success page
+    } else {
+        response.sendRedirect("error.html");  // Error page
+    }
+    
+    %>

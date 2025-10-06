@@ -1,0 +1,44 @@
+package com.mvc.beans;
+
+/**
+*
+* @author Tobin
+* @Date 16.09.2025
+* @version 1.0
+* 
+*/
+public class SlotBean {
+	private int slotId;
+	private int eventId;
+	private String slotTime;
+	
+	/**
+     * @return the slot id
+     */
+	public int getSlotId() {
+		return slotId;
+	}
+
+	public void setSlotId(int slotId) {
+		this.slotId = slotId;
+	}
+
+	/**
+     * @return the item name
+     */
+	public int getEventId() {
+		return eventId;
+	}
+
+	public void setEventId(int eventId) {
+		this.eventId = eventId;
+	}
+
+	public String getSlotTime() {
+		return slotTime;
+	}
+
+	public void setSlotTime(String slotTime) {
+		this.slotTime = slotTime;
+	}
+}

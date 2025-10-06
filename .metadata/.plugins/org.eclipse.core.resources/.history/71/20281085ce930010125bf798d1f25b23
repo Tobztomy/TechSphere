@@ -1,0 +1,66 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    
+    <%@ page import="com.mvc.beans.EventBean" %>
+    <%@ page import="com.mvc.dao.EventDAO" %>
+    <%@ page import="java.util.List" %>
+    <%@ page import="java.util.ArrayList" %>
+    
+    
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+    int eventId = Integer.parseInt(request.getParameter("eventId"));
+    EventBean eventBean = new EventBean();
+    eventBean.setEventId(eventId);
+
+    // Fetch event details from DB
+    EventBean event = EventDAO.fetchEventById(eventBean);
+%>
+
+<h2>Edit Event</h2>
+    <form name="EventEdit" method="post" action="EventEditAction" enctype="multipart/form-data">
+        <!-- Hidden ID -->
+        <input type="hidden" name="eventId" value="<%=event.getEventId()%>" /><br>
+
+        Event Name: 
+        <input type="text" name="eventName" value="<%=event.getEventName()%>" /><br>
+
+        Category: 
+        <input type="text" name="eventCategory" value="<%=event.getEventCategory()%>" /><br>
+
+        Status: 
+		<select name="eventStatus" required>
+		    <option value="">--Select Status--</option>
+		    <option value="Active" <%= "Active".equalsIgnoreCase(event.getEventStatus()!=null?event.getEventStatus().trim():"") ? "selected" : "" %>>Active</option>
+		    <option value="Inactive" <%= "Inactive".equalsIgnoreCase(event.getEventStatus()!=null?event.getEventStatus().trim():"") ? "selected" : "" %>>Inactive</option>
+		    <option value="Completed" <%= "Completed".equalsIgnoreCase(event.getEventStatus()!=null?event.getEventStatus().trim():"") ? "selected" : "" %>>Completed</option>
+		    <option value="Cancelled" <%= "Cancelled".equalsIgnoreCase(event.getEventStatus()!=null?event.getEventStatus().trim():"") ? "selected" : "" %>>Cancelled</option>
+		</select><br><br>
+
+		
+		
+        <!-- Show current image -->
+	    <p>Current Image:</p>
+	    <% if(event.getEventImage() != null && !event.getEventImage().trim().isEmpty()) { %>
+	        <img src="<%=event.getEventImage()%>" alt="Event Image" width="120" height="100"><br>
+	    <% } else { %>
+	        <span>No image uploaded</span><br>
+	    <% } %>
+
+	    <!-- Upload new image -->
+	    <p>Upload New Image (optional):</p>
+	    <input type="file" name="eventImage" accept="image/*"><br/>
+
+        Total Slots: 
+        <input type="number" name="eventTotalSlots" value="<%=event.getEventTotalSlots()%>" /><br><br>
+
+        <input type="submit" value="Update" />
+    </form>
+</body>
+</html>

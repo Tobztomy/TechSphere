@@ -1,0 +1,45 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    <%@ page import="java.io.File" %>
+<%@ page import="java.nio.file.Paths" %>
+    <%@ page import="com.mvc.beans.EventBean" %>
+    <%@ page import="com.mvc.dao.EventDAO" %>
+<%
+    // Get form parameters
+    String eventName = request.getParameter("eventName");
+    String eventCategory = request.getParameter("eventCategory");
+    String eventStatus = request.getParameter("eventStatus");
+    String eventTotalSlots = request.getParameter("eventTotalSlots");
+    
+    Part filePart = request.getPart("eventImage");
+    String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+
+    // Save the file in a folder (e.g., "uploads/")
+    String uploadPath = application.getRealPath("/") + "images";
+    File uploadDir = new File(uploadPath);
+    if (!uploadDir.exists()) uploadDir.mkdir();
+
+    filePart.write(uploadPath + File.separator + fileName);
+
+    
+    
+
+    // Create EventBean and set values
+    EventBean eventBean = new EventBean();
+    eventBean.setEventName(eventName);
+    eventBean.setEventCategory(eventCategory);
+    eventBean.setEventStatus(eventStatus);
+    eventBean.setEventTotalSlots(Integer.parseInt(eventTotalSlots));
+ // Store only fileName or full path as String in DB
+    eventBean.setEventImage(fileName);
+
+    // Insert using DAO
+    boolean flag = EventDAO.insertEvent(eventBean);
+
+    if (flag) {
+        response.sendRedirect("events.jsp");   // Success page
+    } else {
+        response.sendRedirect("error.html");  // Error page
+    }
+    
+    %>

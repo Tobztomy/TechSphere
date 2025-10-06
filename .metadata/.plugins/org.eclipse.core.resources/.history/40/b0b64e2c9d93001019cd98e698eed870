@@ -1,0 +1,35 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<div>
+    <form name="eventForm" method="post" action="EventAddAction.jsp" enctype="multipart/form-data">
+        
+        Event Name: <input type="text" name="eventName" required /><br><br>
+        
+        Event Category: <input type="text" name="eventCategory" required /><br><br>
+        
+        Event Status: 
+        <select name="eventStatus" required>
+            <option value="">--Select Status--</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select><br><br>
+            
+        Total Slots: <input type="number" name="eventTotalSlots" required /><br><br>
+        
+        Image: <input type="file" name="eventImage" /><br>
+        
+        <input type="submit" value="Save Event" />
+    </form>
+</div>
+
+</body>
+</html>

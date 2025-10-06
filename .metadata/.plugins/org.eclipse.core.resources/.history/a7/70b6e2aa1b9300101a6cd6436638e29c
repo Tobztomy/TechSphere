@@ -1,0 +1,34 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Add Event Slot</h2>
+<div>
+    <form name="eventSlotForm" method="post" action="EventSlotAddAction.jsp">
+        
+        <label for="eventId">Event Name:</label>
+        <select id="eventId" name="eventId" required>
+            <option value="">--Select Event--</option>
+            <%
+                List<EventBean> eventList = EventDAO.getAllEvents();
+                for(EventBean e : eventList) {
+            %>
+                <option value="<%= e.getEventId() %>"><%= e.getEventName() %></option>
+            <%
+                }
+            %>
+        </select>
+        
+        <label for="slotTime">Slot Time:</label>
+        <input type="text" id="slotTime" name="slotTime" required />
+        
+        <input type="submit" value="Save Slot" />
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+   <%@ page import="com.mvc.beans.CoordinatorBean" %>
+<%@ page import="com.mvc.beans.EventBean" %>
+<%@ page import="com.mvc.dao.CoordinatorDAO" %>
+<%@ page import="com.mvc.dao.EventDAO" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
+
+<%
+    int coordinatorId = Integer.parseInt(request.getParameter("coordinatorId"));
+    CoordinatorBean coordinatorBean = new CoordinatorBean();
+    coordinatorBean.setCoordinatorId(coordinatorId);
+
+    // Fetch coordinator details
+    CoordinatorBean coordinator = CoordinatorDAO.fetchCoordinatorById(coordinatorBean);
+
+    // Fetch all events (for dropdown)
+    List<EventBean> eventList = EventDAO.getAllEvents();
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Edit Coordinator</h2>
+    <form name="CoordinatorEdit" method="post" action="CoordinatorEditAction.jsp">
+        <!-- Hidden ID -->
+        <input type="hidden" name="coordinatorId" value="<%=coordinator.getCoordinatorId()%>" /><br>
+
+        Coordinator Name: 
+        <input type="text" name="coordinatorName" value="<%=coordinator.getCoordinatorName()%>" required /><br><br>
+
+        Email: 
+        <input type="email" name="coordinatorEmail" value="<%=coordinator.getCoordinatorEmail()%>" required /><br><br>
+
+        Contact Number: 
+        <input type="text" name="coordinatorContactNumber" value="<%=coordinator.getCoordinatorContactNumber()%>" required /><br><br>
+
+        Event: 
+        <select name="eventId" required>
+            <option value="">--Select Event--</option>
+            <%
+                for(EventBean e : eventList) {
+                    String selected = (e.getEventId() == coordinator.getEventId()) ? "selected" : "";
+            %>
+                <option value="<%= e.getEventId() %>" <%=selected%>><%= e.getEventName() %></option>
+            <% } %>
+        </select><br><br>
+
+        <input type="submit" value="Update" />
+    </form>
+</body>
+</html>

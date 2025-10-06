@@ -1,0 +1,59 @@
+package com.mvc.beans;
+
+public class EventBean {
+	private int eventId;
+    private String eventName;
+    private int eventCategory;
+    private String eventStatus;
+    private int coordinatorId;
+    private int eventTotalSlots;
+
+    // Getters and Setters
+    public int getEventId() {
+        return eventId;
+    }
+
+    public void setEventId(int eventId) {
+        this.eventId = eventId;
+    }
+
+    public String getEventName() {
+        return eventName;
+    }
+
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+    public int getEventCategory() {
+        return eventCategory;
+    }
+
+    public void setEventCategory(int eventCategory) {
+        this.eventCategory = eventCategory;
+    }
+
+    public String getEventStatus() {
+        return eventStatus;
+    }
+
+    public void setEventStatus(String eventStatus) {
+        this.eventStatus = eventStatus;
+    }
+
+    public int getCoordinator() {
+        return coordinator;
+    }
+
+    public void setCoordinator(int coordinator) {
+        this.coordinator = coordinator;
+    }
+
+    public int getEventTotalSlots() {
+        return eventTotalSlots;
+    }
+
+    public void setEventTotalSlots(int eventTotalSlots) {
+        this.eventTotalSlots = eventTotalSlots;
+    }
+}

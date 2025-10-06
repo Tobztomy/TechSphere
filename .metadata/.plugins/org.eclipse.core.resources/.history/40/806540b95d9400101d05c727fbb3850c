@@ -1,0 +1,26 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%><%@ page import="com.mvc.beans.ParticipantBean" %>
+<%@ page import="com.mvc.beans.EventBean"%>
+<%@ page import="com.mvc.dao.EventDAO"%>
+<%@ page import="com.mvc.dao.ParticipantDAO"%>
+<%@ page import="java.util.List"%>
+
+<%
+    String eventIdStr = request.getParameter("eventId");
+    if (eventIdStr != null) {
+        int eventId = Integer.parseInt(eventIdStr);
+        EventBean event = EventDAO.getEventById(eventId); // already needed for register.jsp
+        List<ParticipantBean> participants = ParticipantDAO.getParticipantsByEvent(eventId); // implement this
+
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+</body>
+</html>

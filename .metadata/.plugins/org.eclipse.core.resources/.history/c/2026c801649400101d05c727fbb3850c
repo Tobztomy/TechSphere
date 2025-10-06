@@ -1,0 +1,50 @@
+package com.mvc.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.mvc.beans.ParticipantBean;
+import com.mvc.dao.EventDAO;
+
+@WebServlet("/EventReportServlet")
+public class EventReportServlet extends HttpServlet{
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String participantId = request.getParameter("participantId");
+        String participantName = request.getParameter("participantName");
+        String participantCollege = request.getParameter("participantCollege");
+        String participantDepartment = request.getParameter("participantDepartment");
+        String participantPhone = request.getParameter("participantPhone");
+        String participantEmail = request.getParameter("participantEmail");
+        int eventId = Integer.parseInt(request.getParameter("eventId"));
+
+        ParticipantBean p = new ParticipantBean();
+        p.setParticipantId(participantId);
+        p.setParticipantName(participantName);
+        p.setParticipantCollege(participantCollege);
+        p.setParticipantDepartment(participantDepartment);
+        p.setParticipantPhone(participantPhone);
+        p.setParticipantEmail(participantEmail);
+        p.setEventId(eventId);
+
+        boolean flag = EventDAO.addParticipant(p);
+
+        if (flag) {
+            response.sendRedirect("events.jsp?msg=Participant+Added+Successfully");
+        } else {
+            response.sendRedirect("events.jsp?msg=Error+Adding+Participant");
+        }
+    }
+
+}

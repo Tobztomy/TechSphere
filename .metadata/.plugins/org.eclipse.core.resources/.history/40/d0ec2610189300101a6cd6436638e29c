@@ -1,0 +1,29 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<%@ page import="com.yourpackage.EventBean, com.yourpackage.EventDAO" %>
+<%
+    int eventId = Integer.parseInt(request.getParameter("eventId"));
+    String eventName = request.getParameter("eventName");
+    String eventCategory = request.getParameter("eventCategory");
+    String eventStatus = request.getParameter("eventStatus");
+    String coordinator = request.getParameter("coordinator");
+    String eventTotalSlots = request.getParameter("eventTotalSlots");
+
+    // Create and populate bean
+    EventBean eventBean = new EventBean();
+    eventBean.setEventId(eventId);
+    eventBean.setEventName(eventName.trim());
+    eventBean.setEventCategory(Integer.parseInt(eventCategory.trim()));
+    eventBean.setEventStatus(eventStatus);
+    eventBean.setCoordinatorId(Integer.parseInt(coordinator.trim()));
+    eventBean.setEventTotalSlots(Integer.parseInt(eventTotalSlots.trim()));
+
+    // Call DAO
+    boolean flag = EventDAO.updateEvent(eventBean);
+
+    if (flag) {
+        response.sendRedirect("index.jsp");   // success
+    } else {
+        response.sendRedirect("error.html");  // failure
+    }
+%>

@@ -1,0 +1,25 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    <%@ page import="java.util.*" %>
+    <%@ page import="com.mvc.beans.EventBean" %>
+    <%@ page import="com.mvc.dao.EventDAO" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<style>
+    body { font-family: Arial; margin: 20px; }
+    .event-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+    .closed { color: red; font-weight: bold; }
+</style>
+<script>
+function showForm(eventId) {
+    document.getElementById("participantForm-" + eventId).style.display = "block";
+}
+</script>
+</head>
+<body>
+
+</body>
+</html>

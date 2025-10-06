@@ -1,0 +1,48 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%><%@ page import="com.mvc.beans.ParticipantBean" %>
+<%@ page import="com.mvc.beans.EventBean"%>
+<%@ page import="com.mvc.dao.EventDAO"%>
+<%@ page import="com.mvc.dao.ParticipantDAO"%>
+<%@ page import="java.util.List"%>
+
+<%
+    String eventIdStr = request.getParameter("eventId");
+    if (eventIdStr != null) {
+        int eventId = Integer.parseInt(eventIdStr);
+        EventBean event = EventDAO.getEventById(eventId); // already needed for register.jsp
+        List<ParticipantBean> participants = ParticipantDAO.getParticipantsByEvent(eventId); // implement this
+
+%>
+
+ <h2>Participants for <%= event.getEventName() %></h2>
+
+    <% if (participants != null && !participants.isEmpty()) { %>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>College</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Email</th>
+            </tr>
+            <% for (ParticipantBean p : participants) { %>
+                <tr>
+                    <td><%= p.getParticipantId() %></td>
+                    <td><%= p.getParticipantName() %></td>
+                    <td><%= p.getParticipantCollege() %></td>
+                    <td><%= p.getParticipantDepartment() %></td>
+                    <td><%= p.getParticipantPhone() %></td>
+                    <td><%= p.getParticipantEmail() %></td>
+                </tr>
+            <% } %>
+        </table>
+    <% } else { %>
+        <p>No participants registered yet.</p>
+    <% } %>
+
+<% } else { %>
+    <h3 style="color:red;">Invalid Event!</h3>
+<% } %>
+</body>
+</html>

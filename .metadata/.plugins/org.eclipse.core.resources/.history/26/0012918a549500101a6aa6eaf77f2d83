@@ -1,0 +1,44 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    <%@ page import="com.mvc.beans.EventBean" %>
+<%@ page import="com.mvc.dao.EventDAO" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<div>
+<h2>Add Coordinator</h2>
+    <form name="coordinatorForm" method="post" action="CoordinatorAddAction.jsp">
+        
+        Coordinator Name: 
+        <input type="text" name="coordinatorName" required /><br><br>
+        
+        Coordinator Email: 
+        <input type="email" name="coordinatorEmail" required /><br><br>
+        
+        Contact Number: 
+        <input type="text" name="coordinatorContactNumber" required /><br><br>
+        
+        Event: 
+        <select name="eventId" required>
+            <option value="">--Select Event--</option>
+            <%
+                List<EventBean> eventList = EventDAO.getAllEvents();
+                for(EventBean e : eventList) {
+            %>
+                <option value="<%= e.getEventId() %>"><%= e.getEventName() %></option>
+            <%
+                }
+            %>
+        </select><br><br>
+        
+        <input type="submit" value="Save Coordinator" />
+    </form>
+</div>
+</body>
+</html>
